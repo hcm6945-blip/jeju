@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>제주산학융합원 | JEJU Industry-University Cooperation Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['Inter', '"Noto Sans KR"', 'sans-serif'],
+        },
+        colors: {
+          ink: { 950:'#05070a', 900:'#0a0f16', 800:'#101820', 700:'#182230', 600:'#26333f' },
+          emerald: { 400:'#3fe0b0', 500:'#22c99a' },
+          amber: { 400:'#ffb84f', 500:'#ff9f2e' },
+        },
+        boxShadow: {
+          glow: '0 0 60px -10px rgba(63,224,176,0.35)',
+        },
+      }
+    }
+  }
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { background:#05070a; }
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,0.045) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+  .glow {
+    position:absolute; border-radius:9999px; filter: blur(90px); opacity:0.35; pointer-events:none;
+  }
+  .card { background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015)); }
+  .reveal { opacity:0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.show { opacity:1; transform: translateY(0); }
+  ::selection { background: rgba(63,224,176,0.35); }
+  .text-gradient {
+    background: linear-gradient(90deg, #3fe0b0, #ffb84f);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+</style>
+</head>
+<body class="bg-ink-950 text-slate-200 antialiased selection:bg-emerald-400/30">
+
+<!-- ============ NAV ============ -->
+<header id="nav" class="fixed top-0 inset-x-0 z-50 transition-colors duration-300">
+  <div class="mx-auto max-w-7xl px-6 lg:px-8">
+    <div class="flex items-center justify-between h-20">
+      <a href="#top" class="flex items-center gap-2.5">
+        <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-emerald-400 to-amber-400 text-ink-950 font-black text-sm">濟</span>
+        <span class="font-bold text-white tracking-tight text-lg">JEJU<span class="text-emerald-400">IUCC</span></span>
+      </a>
+      <nav class="hidden md:flex items-center gap-9 text-sm font-medium text-slate-300">
+        <a href="#about" class="hover:text-white transition-colors">기관소개</a>
+        <a href="#programs" class="hover:text-white transition-colors">주요사업</a>
+        <a href="#facility" class="hover:text-white transition-colors">시설안내</a>
+        <a href="#location" class="hover:text-white transition-colors">오시는 길</a>
+        <a href="#contact" class="hover:text-white transition-colors">문의</a>
+      </nav>
+      <a href="#contact" class="hidden md:inline-flex items-center gap-1.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/10 px-5 py-2.5 text-sm font-semibold text-white transition-colors">
+        입주·이용 문의
+      </a>
+      <button id="menuBtn" class="md:hidden text-white p-2" aria-label="메뉴 열기">
+        <svg id="iconOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <svg id="iconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="mobileMenu" class="hidden md:hidden border-t border-white/10 bg-ink-950/95 backdrop-blur">
+    <div class="px-6 py-4 flex flex-col gap-3 text-slate-200 font-medium">
+      <a href="#about" class="py-2">기관소개</a>
+      <a href="#programs" class="py-2">주요사업</a>
+      <a href="#facility" class="py-2">시설안내</a>
+      <a href="#location" class="py-2">오시는 길</a>
+      <a href="#contact" class="py-2 text-emerald-400">입주·이용 문의</a>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section id="top" class="relative overflow-hidden pt-40 pb-28 md:pt-48 md:pb-36">
+  <div class="absolute inset-0 bg-grid [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_40%,transparent_100%)]"></div>
+  <div class="glow bg-emerald-400 w-[520px] h-[520px] -top-40 -left-32"></div>
+  <div class="glow bg-amber-400 w-[420px] h-[420px] top-10 right-0"></div>
+
+  <div class="relative mx-auto max-w-7xl px-6 lg:px-8">
+    <div class="flex flex-col items-start">
+      <span class="reveal show inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs font-semibold text-emerald-300 tracking-wide">
+        제주특별자치도 · 첨단과학기술단지
+      </span>
+      <h1 class="reveal show mt-7 max-w-3xl text-4xl md:text-6xl font-black leading-[1.15] text-white tracking-tight">
+        산업과 대학이 만나<br class="hidden md:block">
+        <span class="text-gradient">제주의 미래</span>를 함께 설계합니다
+      </h1>
+      <p class="reveal show mt-6 max-w-xl text-base md:text-lg text-slate-400 leading-relaxed">
+        제주산학융합원은 지역 산업체와 대학이 한 공간에서 교육·연구·협력을 이어가는
+        산학융합지구 거점기관입니다. 재직자 교육, 공동 연구인프라, 산학협력 네트워크를
+        통해 제주 지역 기업의 성장과 인재 양성을 지원합니다.
+      </p>
+      <div class="reveal show mt-9 flex flex-wrap gap-4">
+        <a href="#programs" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-400 to-emerald-500 px-6 py-3.5 text-sm font-bold text-ink-950 shadow-glow hover:brightness-110 transition">
+          주요사업 살펴보기
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+        <a href="#location" class="inline-flex items-center gap-2 rounded-xl border border-white/15 px-6 py-3.5 text-sm font-bold text-white hover:bg-white/5 transition">
+          오시는 길 안내
+        </a>
+      </div>
+
+      <div class="reveal show mt-16 grid grid-cols-2 md:grid-cols-4 gap-6 w-full max-w-3xl border-t border-white/10 pt-8">
+        <div>
+          <p class="text-2xl md:text-3xl font-extrabold text-white">4<span class="text-emerald-400">대</span></p>
+          <p class="mt-1 text-xs text-slate-500">핵심 지원 분야</p>
+        </div>
+        <div>
+          <p class="text-2xl md:text-3xl font-extrabold text-white">산·학·연</p>
+          <p class="mt-1 text-xs text-slate-500">협력 기반 운영</p>
+        </div>
+        <div>
+          <p class="text-2xl md:text-3xl font-extrabold text-white">상시</p>
+          <p class="mt-1 text-xs text-slate-500">기업 입주·시설 이용</p>
+        </div>
+        <div>
+          <p class="text-2xl md:text-3xl font-extrabold text-white">제주</p>
+          <p class="mt-1 text-xs text-slate-500">첨단과학기술단지 內</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about" class="relative py-24 md:py-32 border-t border-white/5">
+  <div class="mx-auto max-w-7xl px-6 lg:px-8">
+    <div class="max-w-2xl reveal">
+      <p class="text-sm font-semibold text-amber-400 tracking-widest">ABOUT US</p>
+      <h2 class="mt-3 text-3xl md:text-4xl font-extrabold text-white tracking-tight">기관소개</h2>
+      <p class="mt-5 text-slate-400 leading-relaxed">
+        제주산학융합원은 「산업교육진흥 및 산학연협력촉진에 관한 법률」에 근거한
+        산학융합지구 조성사업의 일환으로 설립되어, 지역 기업과 대학이 캠퍼스를 공유하며
+        재직자 교육·공동연구·인프라를 함께 활용하는 산학융합형 교육·연구 거점입니다.
+      </p>
+    </div>
+
+    <div class="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="reveal card rounded-2xl border border-white/10 p-6">
+        <div class="h-11 w-11 rounded-xl bg-emerald-400/15 flex items-center justify-center text-emerald-400">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5zm0 0v7m-9-7v5a2 2 0 002 2h14a2 2 0 002-2v-5"/></svg>
+        </div>
+        <h3 class="mt-4 font-bold text-white">산학협력 촉진</h3>
+        <p class="mt-2 text-sm text-slate-400 leading-relaxed">대학과 기업이 한 공간에서 협력하며 지역 산업 맞춤형 인재를 함께 길러냅니다.</p>
+      </div>
+      <div class="reveal card rounded-2xl border border-white/10 p-6">
+        <div class="h-11 w-11 rounded-xl bg-amber-400/15 flex items-center justify-center text-amber-400">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14"/></svg>
+        </div>
+        <h3 class="mt-4 font-bold text-white">재직자 역량강화</h3>
+        <p class="mt-2 text-sm text-slate-400 leading-relaxed">직무·기술 교육과정을 통해 지역 기업 재직자의 실무 역량을 지속적으로 높입니다.</p>
+      </div>
+      <div class="reveal card rounded-2xl border border-white/10 p-6">
+        <div class="h-11 w-11 rounded-xl bg-emerald-400/15 flex items-center justify-center text-emerald-400">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 6v-3a1 1 0 011-1h0a1 1 0 011 1v3"/></svg>
+        </div>
+        <h3 class="mt-4 font-bold text-white">공동 인프라 활용</h3>
+        <p class="mt-2 text-sm text-slate-400 leading-relaxed">실습실·강의실·연구장비 등 교육·연구 인프라를 입주기업·대학이 함께 사용합니다.</p>
+      </div>
+      <div class="reveal card rounded-2xl border border-white/10 p-6">
+        <div class="h-11 w-11 rounded-xl bg-amber-400/15 flex items-center justify-center text-amber-400">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </div>
+        <h3 class="mt-4 font-bold text-white">기업 성장 지원</h3>
+        <p class="mt-2 text-sm text-slate-400 leading-relaxed">채용연계, 기업부설연구소 지원 등으로 지역 기업의 지속적인 성장을 돕습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROGRAMS ============ -->
+<section id="programs" class="relative py-24 md:py-32 border-t border-white/5 bg-ink-900/40">
+  <div class="mx-auto max-w-7xl px-6 lg:px-8">
+    <div class="max-w-2xl reveal">
+      <p class="text-sm font-semibold text-emerald-400 tracking-widest">PROGRAMS</p>
+      <h2 class="mt-3 text-3xl md:text-4xl font-extrabold text-white tracking-tight">주요사업</h2>
+      <p class="mt-5 text-slate-400 leading-relaxed">
+        교육부터 연구, 협력, 취업까지 — 산학융합원이 제공하는 핵심 프로그램입니다.
+      </p>
+    </div>
+
+    <div class="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <article class="reveal group relative rounded-2xl border border-white/10 p-7 overflow-hidden hover:border-emerald-400/40 transition-colors">
+        <div class="absolute -right-8 -top-8 h-28 w-28 rounded-full bg-emerald-400/10 blur-2xl group-hover:bg-emerald-400/20 transition"></div>
+        <span class="text-xs font-bold text-emerald-400">01</span>
+        <h3 class="mt-3 text-lg font-bold text-white">재직자 교육과정</h3>
+        <p class="mt-3 text-sm text-slate-400 leading-relaxed">직무능력 향상을 위한 정기·수시 교육과정을 운영하여 지역 기업 재직자의 전문성을 강화합니다.</p>
+      </article>
+      <article class="reveal group relative rounded-2xl border border-white/10 p-7 overflow-hidden hover:border-emerald-400/40 transition-colors">
+        <div class="absolute -right-8 -top-8 h-28 w-28 rounded-full bg-amber-400/10 blur-2xl group-hover:bg-amber-400/20 transition"></div>
+        <span class="text-xs font-bold text-amber-400">02</span>
+        <h3 class="mt-3 text-lg font-bold text-white">산학협력 네트워크</h3>
+        <p class="mt-3 text-sm text-slate-400 leading-relaxed">입주 대학·기업 간 정기 교류회와 협력 프로젝트를 통해 지속 가능한 산학 생태계를 조성합니다.</p>
+      </article>
+      <article class="reveal group relative rounded-2xl border border-white/10 p-7 overflow-hidden hover:border-emerald-400/40 transition-colors">
+        <div class="absolute -right-8 -top-8 h-28 w-28 rounded-full bg-emerald-400/10 blur-2xl group-hover:bg-emerald-400/20 transition"></div>
+        <span class="text-xs font-bold text-emerald-400">03</span>
+        <h3 class="mt-3 text-lg font-bold text-white">공동 연구·실습 인프라</h3>
+        <p class="mt-3 text-sm text-slate-400 leading-relaxed">실험·실습 장비와 강의·회의 공간을 공동 활용하여 교육·연구 비용 부담을 낮춥니다.</p>
+      </article>
+      <article class="reveal group relative rounded-2xl border border-white/10 p-7 overflow-hidden hover:border-emerald-400/40 transition-colors">
+        <div class="absolute -right-8 -top-8 h-28 w-28 rounded-full bg-amber-400/10 blur-2xl group-hover:bg-amber-400/20 transition"></div>
+        <span class="text-xs font-bold text-amber-400">04</span>
+        <h3 class="mt-3 text-lg font-bold text-white">기업부설연구소 지원</h3>
+        <p class="mt-3 text-sm text-slate-400 leading-relaxed">입주기업의 기술 연구개발 활동을 위한 공간과 행정 절차를 지원합니다.</p>
+      </article>
+      <article class="reveal group relative rounded-2xl border border-white/10 p-7 overflow-hidden hover:border-emerald-400/40 transition-colors">
+        <div class="absolute -right-8 -top-8 h-28 w-28 rounded-full bg-emerald-400/10 blur-2xl group-hover:bg-emerald-400/20 transition"></div>
+        <span class="text-xs font-bold text-emerald-400">05</span>
+        <h3 class="mt-3 text-lg font-bold text-white">채용연계 프로그램</h3>
+        <p class="mt-3 text-sm text-slate-400 leading-relaxed">교육 이수자와 지역 기업을 연결하는 채용 설명회·인턴십 연계를 지원합니다.</p>
+      </article>
+      <article class="reveal group relative rounded-2xl border border-white/10 p-7 overflow-hidden hover:border-emerald-400/40 transition-colors">
+        <div class="absolute -right-8 -top-8 h-28 w-28 rounded-full bg-amber-400/10 blur-2xl group-hover:bg-amber-400/20 transition"></div>
+        <span class="text-xs font-bold text-amber-400">06</span>
+        <h3 class="mt-3 text-lg font-bold text-white">기숙형 교육 지원</h3>
+        <p class="mt-3 text-sm text-slate-400 leading-relaxed">원거리 교육생을 위한 생활관 등 기숙 인프라로 학습 몰입도를 높입니다.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FACILITY ============ -->
+<section id="facility" class="relative py-24 md:py-32 border-t border-white/5">
+  <div class="mx-auto max-w-7xl px-6 lg:px-8">
+    <div class="max-w-2xl reveal">
+      <p class="text-sm font-semibold text-amber-400 tracking-widest">FACILITY</p>
+      <h2 class="mt-3 text-3xl md:text-4xl font-extrabold text-white tracking-tight">시설안내</h2>
+      <p class="mt-5 text-slate-400 leading-relaxed">교육·연구·생활이 한 공간에서 이어지는 산학융합원의 주요 시설입니다.</p>
+    </div>
+
+    <div class="mt-14 grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="reveal rounded-2xl border border-white/10 overflow-hidden">
+        <div class="h-40 bg-gradient-to-br from-emerald-400/25 via-ink-800 to-ink-900 flex items-center justify-center">
+          <svg class="w-10 h-10 text-emerald-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s4.332.477 5.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+        </div>
+        <div class="p-6">
+          <h3 class="font-bold text-white">강의실 · 세미나실</h3>
+          <p class="mt-2 text-sm text-slate-400">정규·비정규 교육과정 운영을 위한 다목적 강의 공간</p>
+        </div>
+      </div>
+      <div class="reveal rounded-2xl border border-white/10 overflow-hidden">
+        <div class="h-40 bg-gradient-to-br from-amber-400/25 via-ink-800 to-ink-900 flex items-center justify-center">
+          <svg class="w-10 h-10 text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        </div>
+        <div class="p-6">
+          <h3 class="font-bold text-white">공동 실습실</h3>
+          <p class="mt-2 text-sm text-slate-400">기업·대학이 공동 활용하는 실습 장비 및 연구 공간</p>
+        </div>
+      </div>
+      <div class="reveal rounded-2xl border border-white/10 overflow-hidden">
+        <div class="h-40 bg-gradient-to-br from-emerald-400/25 via-ink-800 to-ink-900 flex items-center justify-center">
+          <svg class="w-10 h-10 text-emerald-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        </div>
+        <div class="p-6">
+          <h3 class="font-bold text-white">생활관 · 편의시설</h3>
+          <p class="mt-2 text-sm text-slate-400">교육생을 위한 기숙 및 편의 공간으로 학습 집중도를 지원</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LOCATION ============ -->
+<section id="location" class="relative py-24 md:py-32 border-t border-white/5 bg-ink-900/40">
+  <div class="mx-auto max-w-7xl px-6 lg:px-8">
+    <div class="max-w-2xl reveal">
+      <p class="text-sm font-semibold text-emerald-400 tracking-widest">LOCATION</p>
+      <h2 class="mt-3 text-3xl md:text-4xl font-extrabold text-white tracking-tight">오시는 길</h2>
+    </div>
+
+    <div class="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+      <div class="reveal relative rounded-2xl border border-white/10 overflow-hidden min-h-[280px] bg-ink-800">
+        <div class="absolute inset-0 bg-grid opacity-60"></div>
+        <div class="absolute inset-0 flex flex-col items-center justify-center gap-3">
+          <div class="h-14 w-14 rounded-full bg-emerald-400/15 border border-emerald-400/30 flex items-center justify-center">
+            <svg class="w-7 h-7 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </div>
+          <p class="text-white font-semibold">제주시 첨단로8길 40</p>
+          <p class="text-slate-500 text-sm">첨단과학기술단지 내</p>
+          <a href="https://www.google.com/maps/search/?api=1&query=33.4439,126.5720" target="_blank" rel="noopener"
+             class="mt-2 inline-flex items-center gap-1.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/10 px-4 py-2 text-xs font-semibold text-white transition-colors">
+            지도에서 보기
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="reveal card rounded-2xl border border-white/10 p-8 flex flex-col justify-center gap-6">
+        <div class="flex gap-4">
+          <div class="h-10 w-10 flex-shrink-0 rounded-lg bg-amber-400/15 flex items-center justify-center text-amber-400">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/></svg>
+          </div>
+          <div>
+            <p class="text-sm text-slate-500">주소</p>
+            <p class="font-semibold text-white mt-0.5">제주시 첨단로8길 40 (첨단과학기술단지)</p>
+          </div>
+        </div>
+        <div class="flex gap-4">
+          <div class="h-10 w-10 flex-shrink-0 rounded-lg bg-emerald-400/15 flex items-center justify-center text-emerald-400">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          </div>
+          <div>
+            <p class="text-sm text-slate-500">제주국제공항에서</p>
+            <p class="font-semibold text-white mt-0.5">자동차 약 30~40분 소요 (교통상황에 따라 변동)</p>
+          </div>
+        </div>
+        <div class="flex gap-4">
+          <div class="h-10 w-10 flex-shrink-0 rounded-lg bg-amber-400/15 flex items-center justify-center text-amber-400">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"/></svg>
+          </div>
+          <div>
+            <p class="text-sm text-slate-500">주차</p>
+            <p class="font-semibold text-white mt-0.5">단지 내 방문객 주차공간 이용 가능</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT / CTA ============ -->
+<section id="contact" class="relative py-24 md:py-32 border-t border-white/5 overflow-hidden">
+  <div class="glow bg-emerald-400 w-[420px] h-[420px] left-1/2 -translate-x-1/2 top-0"></div>
+  <div class="relative mx-auto max-w-4xl px-6 lg:px-8 text-center">
+    <p class="reveal text-sm font-semibold text-amber-400 tracking-widest">CONTACT</p>
+    <h2 class="reveal mt-3 text-3xl md:text-4xl font-extrabold text-white tracking-tight">
+      입주·교육 관련 문의를 남겨주세요
+    </h2>
+    <p class="reveal mt-5 text-slate-400 leading-relaxed max-w-xl mx-auto">
+      기업 입주, 교육과정 개설, 시설 이용 등 궁금한 사항이 있으시면 언제든 문의해 주세요.
+    </p>
+
+    <div class="reveal mt-10 grid grid-cols-1 sm:grid-cols-3 gap-5 max-w-2xl mx-auto">
+      <div class="card rounded-2xl border border-white/10 p-5">
+        <p class="text-xs text-slate-500">대표전화</p>
+        <p class="mt-1 font-bold text-white">064-000-0000</p>
+      </div>
+      <div class="card rounded-2xl border border-white/10 p-5">
+        <p class="text-xs text-slate-500">이메일</p>
+        <p class="mt-1 font-bold text-white break-all">info@jejuiucc.kr</p>
+      </div>
+      <div class="card rounded-2xl border border-white/10 p-5">
+        <p class="text-xs text-slate-500">운영시간</p>
+        <p class="mt-1 font-bold text-white">평일 09:00–18:00</p>
+      </div>
+    </div>
+
+    <div class="reveal mt-10">
+      <a href="mailto:info@jejuiucc.kr" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-400 to-amber-400 px-8 py-4 text-sm font-bold text-ink-950 shadow-glow hover:brightness-110 transition">
+        이메일로 문의하기
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="border-t border-white/5 py-12">
+  <div class="mx-auto max-w-7xl px-6 lg:px-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+    <div>
+      <div class="flex items-center gap-2.5">
+        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-emerald-400 to-amber-400 text-ink-950 font-black text-xs">濟</span>
+        <span class="font-bold text-white">JEJU<span class="text-emerald-400">IUCC</span></span>
+      </div>
+      <p class="mt-3 text-xs text-slate-500 leading-relaxed max-w-sm">
+        제주산학융합원 · 제주시 첨단로8길 40 (첨단과학기술단지 內)<br>
+        본 페이지는 데모(시안) 목적의 랜딩페이지입니다.
+      </p>
+    </div>
+    <p class="text-xs text-slate-600">© 2026 Jeju Industry-University Cooperation Center. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const iconOpen = document.getElementById('iconOpen');
+  const iconClose = document.getElementById('iconClose');
+  menuBtn.addEventListener('click', () => {
+    const isHidden = mobileMenu.classList.contains('hidden');
+    mobileMenu.classList.toggle('hidden');
+    iconOpen.classList.toggle('hidden', isHidden);
+    iconClose.classList.toggle('hidden', !isHidden);
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    mobileMenu.classList.add('hidden');
+    iconOpen.classList.remove('hidden');
+    iconClose.classList.add('hidden');
+  }));
+
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 20) {
+      nav.classList.add('bg-ink-950/80', 'backdrop-blur-md', 'border-b', 'border-white/10');
+    } else {
+      nav.classList.remove('bg-ink-950/80', 'backdrop-blur-md', 'border-b', 'border-white/10');
+    }
+  });
+
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('show'); });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+</body>
+</html>
